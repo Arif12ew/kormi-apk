@@ -17,14 +17,14 @@ object TeachModeRecorder {
         spokenNotes.clear()
         isRecording = true
 
-        KormiAccessibilityService.onRecordedEvent = { pkg, eventType, targetText, viewId, cx, cy ->
-            if (!isRecording) return@onRecordedEvent
+        KormiAccessibilityService.onRecordedEvent = record@{ pkg, eventType, targetText, viewId, cx, cy ->
+            if (!isRecording) return@record
             val now = System.currentTimeMillis()
             if (eventType == "APP_SWITCH" && recordedSteps.lastOrNull()?.appPackage == pkg) {
-                return@onRecordedEvent
+                return@record
             }
             if (now - lastEventTime < 220 && recordedSteps.lastOrNull()?.actionType == eventType) {
-                return@onRecordedEvent
+                return@record
             }
             lastEventTime = now
             val step = RoutineStep(
