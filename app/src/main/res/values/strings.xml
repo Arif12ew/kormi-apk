@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">কর্মী</string>
+    <string name="subtitle_setup">ব্যক্তিগত বাংলা ভয়েস ও ফোন সহায়ক</string>
+    <string name="btn_voice_test">ভয়েস টেস্ট (bn-BD)</string>
+    <string name="btn_start_bubble">ভাসমান বাবল চালু করুন</string>
+    <string name="btn_stop_bubble">ভাসমান বাবল বন্ধ করুন</string>
+    <string name="btn_open_chat">চ্যাট খুলুন</string>
+    <string name="btn_minimize_bubble">মিনিমাইজ</string>
+    <string name="btn_stop_action">থামান</string>
+    <string name="label_hands_free">হ্যান্ডস-ফ্রি মোড</string>
+    <string name="accessibility_description">কর্মী আপনার শেখানো ধাপ ও ভয়েস কমান্ড অনুযায়ী স্ক্রিনে ট্যাপ, টাইপ ও স্ক্রল করতে এটি ব্যবহার করে। অনুমোদন ছাড়া কোনো পেমেন্ট, ডিলিট বা নতুন প্রাপকের কাজ করে না।</string>
+</resources>

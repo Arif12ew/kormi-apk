@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:orientation="vertical">
+
+    <!-- Curved Top Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_curved"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="14dp">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="কর্মী আইকন"
+            android:src="@drawable/ic_kormi_bubble" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="কর্মী চ্যাট"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnChatVoiceTest"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#0284C7"
+            android:paddingHorizontal="10dp"
+            android:text="টেস্ট"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            app:cornerRadius="18dp"
+            app:icon="@drawable/ic_volume"
+            app:iconSize="15dp"
+            app:iconTint="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnChatClear"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#334155"
+            android:paddingHorizontal="10dp"
+            android:text="মুছুন"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            app:cornerRadius="18dp" />
+
+        <Button
+            android:id="@+id/btnMinimizeToBubble"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:backgroundTint="#0F172A"
+            android:paddingHorizontal="10dp"
+            android:text="মিনিমাইজ"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            app:cornerRadius="18dp" />
+    </LinearLayout>
+
+    <!-- Visible Running Indicator + STOP button -->
+    <LinearLayout
+        android:id="@+id/layoutRunningBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_card_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvRunningStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="কাজ চলছে..."
+            android:textColor="#92400E"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnChatStop"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:backgroundTint="#DC2626"
+            android:text="থামান"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            app:cornerRadius="18dp"
+            app:icon="@drawable/ic_stop"
+            app:iconSize="14dp"
+            app:iconTint="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- Hands-free & Feature Strip -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_card_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp">
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchChatHandsFree"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="হ্যান্ডস-ফ্রি মোড"
+            android:textColor="#0F172A"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnScreenPeek"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="#0369A1"
+            android:text="স্ক্রিন দেখুন"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:visibility="gone"
+            app:cornerRadius="18dp"
+            app:icon="@drawable/ic_screen"
+            app:iconSize="14dp"
+            app:iconTint="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnTeachToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:backgroundTint="#0F766E"
+            android:text="টিচ মোড"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:visibility="gone"
+            app:cornerRadius="18dp" />
+    </LinearLayout>
+
+    <!-- Chat History List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvChatHistory"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:padding="12dp" />
+
+    <!-- Listening / Editable Transcript Confirmation Box -->
+    <LinearLayout
+        android:id="@+id/layoutVoiceReview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_card_surface"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivChatListeningIcon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="মাইক আইকন"
+                android:src="@drawable/ic_mic"
+                app:tint="#0F766E" />
+
+            <TextView
+                android:id="@+id/tvVoiceReviewLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="আমি শুনলাম (প্রয়োজনে ঠিক করুন):"
+                android:textColor="#0E7490"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/etVoiceTranscript"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input_curved"
+            android:hint="এখানে কথা দেখা যাবে..."
+            android:padding="10dp"
+            android:textColor="#0F172A"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnVoiceConfirmSend"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="#0F766E"
+                android:text="ঠিক আছে, পাঠান"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                app:cornerRadius="18dp" />
+
+            <Button
+                android:id="@+id/btnVoiceRetry"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:backgroundTint="#0284C7"
+                android:text="আবার বলুন"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                app:cornerRadius="18dp" />
+
+            <Button
+                android:id="@+id/btnVoiceCancel"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:backgroundTint="#64748B"
+                android:text="বাতিল"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                app:cornerRadius="18dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Curved Bottom Input Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_card_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <ImageButton
+            android:id="@+id/btnChatMic"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_mic_circle"
+            android:contentDescription="বাংলায় কথা বলুন"
+            android:padding="10dp"
+            android:src="@drawable/ic_mic" />
+
+        <EditText
+            android:id="@+id/etChatInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_input_curved"
+            android:hint="বাংলা বা মিশ্র ইংরেজিতে লিখুন..."
+            android:inputType="textMultiLine"
+            android:maxLines="3"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp"
+            android:textColor="#0F172A"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnChatSend"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:backgroundTint="#0F766E"
+            android:text="পাঠান"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            app:cornerRadius="20dp"
+            app:icon="@drawable/ic_send"
+            app:iconSize="16dp"
+            app:iconTint="#FFFFFF" />
+    </LinearLayout>
+
+</LinearLayout>
